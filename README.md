@@ -1,8 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) project with a Drizzle ORM database and an AI sales assistant.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create `.env.local` in the project root with the following variables:
+
+```env
+# OpenAI API key used by the chat route
+OPENAI_API_KEY=sk-your-openai-api-key
+
+# Turso/libSQL database URL
+TURSO_DATABASE_URL=libsql://your-database.turso.io
+
+# Turso authentication token
+TURSO_AUTH_TOKEN=your-turso-auth-token
+```
+
+For local development, these dummy values can be used:
+
+```env
+OPENAI_API_KEY=sk-dummy
+TURSO_DATABASE_URL=file:./local.db
+TURSO_AUTH_TOKEN=dummy
+```
+
+Replace the dummy values with real credentials before using the OpenAI chat or a remote Turso database.
+
+Apply the existing migrations:
+
+```bash
+npm run db:migrate
+```
+
+Seed the database with dummy products and sales:
+
+```bash
+npx --yes tsx --env-file=.env.local db/db.seed.ts
+```
+
+Start the development server:
 
 ```bash
 npm run dev
@@ -14,11 +55,7 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Learn More
 
